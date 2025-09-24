@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心</title>
+    <link rel="stylesheet" href="user-style.css">
+    <script src="web/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>我的订阅</h1>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">套餐类型</span>
+                    <span id="plan-type" class="value">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">到期时间</span>
+                    <span id="expiry-date" class="value">--</span>
+                </div>
+            </div>
+
+            <div class="subscription-section">
+                <label for="sub-link">订阅链接</label>
+                <div class="input-group">
+                    <input type="text" id="sub-link" readonly>
+                    <button id="copy-button">复制</button>
+                </div>
+            </div>
+
+            <div class="qr-code-section">
+                <h2>支持v2rayng或小火箭扫码订阅</h2>
+                <div id="qrcode"></div>
+            </div>
+
+            <!-- V2.0: Traffic Usage -->
+            <div class="traffic-section">
+                <h2>流量使用情况</h2>
+                <div id="traffic-info">
+                    <div class="traffic-details">
+                        <span>已用: <strong id="traffic-used">--</strong></span>
+                        <span>总共: <strong id="traffic-total">--</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="traffic-progress" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <button id="check-traffic-button">刷新用量</button>
+            </div>
+
+            <div class="collapsible">
+                <button class="collapsible-header">通用使用教程</button>
+                <div class="collapsible-content">
+                    <p><strong>第一步：复制订阅链接</strong><br>点击上方的“复制”按钮，将您的专属订阅链接复制到剪贴板。</p>
+                    <p><strong>第二步：导入到客户端</strong><br>打开您的代理客户端（如 Clash / Shadowrocket / v2rayN 等），找到“订阅(Subscriptions)”或“配置(Profiles)”管理界面。</p>
+                    <p><strong>第三步：添加订阅</strong><br>点击“添加”或“+”号，选择“从URL导入”或“从剪贴板导入”，将链接粘贴进去并保存。</p>
+                    <p><strong>第四步：开启代理</strong><br>客户端会自动拉取节点列表。选择一个延迟较低的节点，然后开启系统代理即可开始使用。</p>
+                </div>
+            </div>
+            
+            <div class="app-download">
+                <h2>推荐客户端下载</h2>
+                <p class="download-notice">请从官方渠道下载以确保安全</p>
+                <a href="https://github.com/2dust/v2rayN/releases" target="_blank" title="v2rayN for Windows">Windows</a>
+                <a href="https://github.com/Fndroid/clash_for_windows_pkg/releases" target="_blank" title="Clash for Windows (通用)">macOS</a>
+                <a href="https://github.com/2dust/v2rayNG/releases" target="_blank" title="v2rayNG for Android">Android</a>
+            </div>
+
+            <div class="logout-section">
+                <button id="logout-button">退出 / 兑换新码</button>
+            </div>
+        </div>
+    </div>
+    <script src="user-script.js"></script>
+</body>
+</html>

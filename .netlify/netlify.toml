@@ -1,0 +1,31 @@
+functionsDirectory = "C:\\Users\\Administrator\\CodeBuddy\\20250911010528\\netlify\\functions"
+functionsDirectoryOrigin = "config-v1"
+plugins = []
+headers = []
+redirects = []
+
+[build]
+publish = "C:\\Users\\Administrator\\CodeBuddy\\20250911010528\\public"
+publishOrigin = "config"
+commandOrigin = "config"
+command = "echo 'No build required'"
+functions = "C:\\Users\\Administrator\\CodeBuddy\\20250911010528\\netlify\\functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[functions]
+
+[functions."*"]
+included_files = ["data/**"]

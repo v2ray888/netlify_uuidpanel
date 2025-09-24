@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3x-UI Panel</title>
+    <link rel="stylesheet" href="3xuipanel.css">
+    <!-- Placeholder for an icon library like Font Awesome or Material Icons -->
+    <link rel="stylesheet" href="web/fontawesome-all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>3x-UI Agg</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active"><i class="fas fa-tachometer-alt"></i><span>统计看板</span></a>
+            <a href="#nodes" class="nav-item"><i class="fas fa-server"></i><span>节点管理</span></a>
+            <a href="#codes" class="nav-item"><i class="fas fa-ticket-alt"></i><span>兑换码管理</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logout-button"><i class="fas fa-sign-out-alt"></i><span>退出登录</span></button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div id="dashboard" class="page active">
+            <header class="page-header">
+                <h1>统计看板</h1>
+            </header>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-server"></i></div>
+                    <div class="stat-info">
+                        <h3>节点状态</h3>
+                        <p><span id="nodes-online">--</span> / <span id="nodes-total">--</span></p>
+                        <small>在线 / 总数</small>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>有效用户</h3>
+                        <p id="total-users">--</p>
+                        <small>当前订阅用户总数</small>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>已用兑换码</h3>
+                        <p id="codes-used-total">--</p>
+                        <small>月: <span id="codes-monthly">0</span> | 季: <span id="codes-quarterly">0</span> | 年: <span id="codes-yearly">0</span></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="nodes" class="page">
+            <header class="page-header">
+                <h1>节点管理</h1>
+            </header>
+            <div class="card">
+                <h2>添加/编辑节点</h2>
+                <form id="node-form">
+                    <input type="hidden" id="node-edit-name">
+                    <div class="form-grid">
+                        <input type="text" id="node-name" placeholder="节点名称 (主键)" required>
+                        <input type="text" id="node-url" placeholder="面板地址 (https://...)" required>
+                        <input type="text" id="node-username" placeholder="API用户名" required>
+                        <input type="password" id="node-password" placeholder="API密码" required>
+                        <input type="number" id="node-inbound-id" placeholder="入站ID" required>
+                    </div>
+                    <h3>订阅参数覆盖 (选填)</h3>
+                    <div class="form-grid-sub">
+                        <input type="text" id="node-sub-address" placeholder="服务器地址 (IP/域名)">
+                        <input type="text" id="node-sub-host" placeholder="Host (例如: www.bing.com)">
+                        <input type="text" id="node-sub-path" placeholder="Path (例如: /ws-path)">
+                        <input type="text" id="node-sub-sni" placeholder="SNI (例如: mydomain.com)">
+                        <input type="number" id="node-sub-port" placeholder="Port (例如: 443)">
+                        <input type="text" id="node-sub-network" placeholder="Network (例如: ws)">
+                        <select id="node-sub-security" title="指定订阅链接中的传输层安全协议">
+                            <option value="">Security (默认)</option>
+                            <option value="none">none</option>
+                            <option value="tls">tls</option>
+                            <option value="reality">reality</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="node-submit-button">添加新节点</button>
+                        <button type="button" id="node-clear-button" class="secondary">清空表单</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h2>节点列表</h2>
+                <div class="table-container">
+                    <table id="node-list-table">
+                        <thead>
+                            <tr>
+                                <th>名称</th>
+                                <th>地址</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="node-list">
+                            <!-- Node rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="codes" class="page">
+            <header class="page-header">
+                <h1>兑换码管理</h1>
+            </header>
+            <div class="card">
+                <h2>批量生成</h2>
+                <div id="code-generation-form">
+                    <select id="plan-type-select">
+                        <option value="monthly">包月</option>
+                        <option value="quarterly">包季</option>
+                        <option value="yearly">包年</option>
+                    </select>
+                    <input type="number" id="code-quantity" placeholder="生成数量" min="1" max="100" value="10">
+                    <button type="button" id="generate-codes-button">生成</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>兑换码列表</h2>
+                <div class="filters">
+                    <input type="text" id="search-code" placeholder="搜索兑换码...">
+                    <select id="filter-status">
+                        <option value="all">所有状态</option>
+                        <option value="unused">未使用</option>
+                        <option value="used">已使用</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="code-list-table">
+                        <thead>
+                            <tr>
+                                <th>兑换码</th>
+                                <th>类型</th>
+                                <th>状态</th>
+                                <th>使用者UUID</th>
+                                <th>到期时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="code-list">
+                            <!-- Code rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container">
+                    <button id="prev-page" disabled>&laquo; 上一页</button>
+                    <span id="page-info">第 1 / 1 页</span>
+                    <button id="next-page" disabled>下一页 &raquo;</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>数据导出</h2>
+                <div id="export-form" class="filters">
+                    <select id="export-package-type">
+                        <option value="all">所有套餐</option>
+                        <option value="monthly">包月</option>
+                        <option value="quarterly">包季</option>
+                        <option value="yearly">包年</option>
+                    </select>
+                    <select id="export-status">
+                        <option value="all">所有状态</option>
+                        <option value="used">已使用</option>
+                        <option value="unused">未使用</option>
+                    </select>
+                    <button type="button" id="export-data-btn" class="primary"><i class="fas fa-file-csv"></i> 导出CSV</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="3xuipanel.js"></script>
+</body>
+</html>

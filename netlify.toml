@@ -1,0 +1,8 @@
+[build]
+  command = "echo 'No build required'"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  included_files = ["data/**"]
+
